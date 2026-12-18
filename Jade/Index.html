@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Boîte à Réflexes Physique-Chimie — Jade</title>
+  <style>
+    /* ==========================================================================
+       VARIABLES & DESIGN TOKENS (Palette Bleu Ardoise / Indigo / Vert d'eau)
+       ========================================================================== */
+    :root {
+      --bg-page: #f4f7fb;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border-light: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --indigo-600: #4f46e5;
+      --indigo-700: #4338ca;
+      --indigo-50: #eef2ff;
+      --indigo-100: #e0e7ff;
+
+      --teal-600: #0d9488;
+      --teal-700: #0f766e;
+      --teal-50: #f0fdfa;
+      --teal-100: #ccfbf1;
+
+      --slate-800: #1e293b;
+      --slate-700: #334155;
+
+      --amber-600: #d97706;
+      --amber-50: #fffbeb;
+      --amber-200: #fde68a;
+
+      --rose-600: #e11d48;
+      --rose-50: #fff1f2;
+      --rose-200: #fecdd3;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.07);
+      --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ==========================================================================
+       BASE & TYPOGRAPHIE
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      margin-top: 0;
+      line-height: 1.3;
+      color: var(--slate-800);
+    }
+
+    p {
+      margin-top: 0;
+    }
+
+    /* Typographie mathématique propre */
+    .math {
+      font-family: "Cambria Math", "STIX Two Math", Georgia, "Times New Roman", serif;
+      font-weight: 600;
+      background: var(--indigo-50);
+      color: var(--indigo-700);
+      padding: 0.12em 0.45em;
+      border-radius: 6px;
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    .math-block {
+      display: block;
+      text-align: center;
+      font-family: "Cambria Math", "STIX Two Math", Georgia, "Times New Roman", serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--indigo-50), var(--teal-50));
+      color: var(--slate-800);
+      border: 1px solid var(--indigo-100);
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-md);
+      margin: 0.75rem 0;
+      letter-spacing: 0.01em;
+    }
+
+    /* ==========================================================================
+       LAYOUT & EN-TÊTE
+       ========================================================================== */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 4rem;
+    }
+
+    .app-header {
+      background: linear-gradient(135deg, var(--slate-800) 0%, #312e81 60%, var(--teal-700) 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 1.75rem 1.75rem 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .header-title h1 {
+      color: #ffffff;
+      font-size: 1.55rem;
+      margin-bottom: 0.25rem;
+      letter-spacing: -0.01em;
+    }
+
+    .header-subtitle {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      margin: 0;
+    }
+
+    .btn-print {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 0.65rem 1.1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      backdrop-filter: blur(4px);
+    }
+
+    .btn-print:hover {
+      background: rgba(255, 255, 255, 0.24);
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       NAVIGATION PAR ONGLETS
+       ========================================================================== */
+    .tabs-nav {
+      display: flex;
+      gap: 0.5rem;
+      background: var(--bg-card);
+      padding: 0.45rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.75rem;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: 140px;
+      padding: 0.75rem 1rem;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-main);
+      background: var(--bg-subtle);
+    }
+
+    .tab-btn.active {
+      background: var(--indigo-600);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.28);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       ONGLET 1 : SÉLECTEUR DE MÉTHODE & MODE D'AFFICHAGE
+       ========================================================================== */
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .method-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .method-pill {
+      padding: 0.65rem 1rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--slate-700);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .method-pill:hover {
+      border-color: var(--indigo-600);
+      color: var(--indigo-600);
+    }
+
+    .method-pill.active {
+      background: var(--indigo-50);
+      border-color: var(--indigo-600);
+      color: var(--indigo-700);
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.14);
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--border-light);
+      padding: 0.25rem;
+      border-radius: 10px;
+      gap: 0.25rem;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--slate-700);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .mode-btn.active {
+      background: var(--bg-card);
+      color: var(--indigo-700);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ==========================================================================
+       CARTES MÉTHODES & ARBRES DE DÉCISION
+       ========================================================================== */
+    .method-card {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 1.5rem;
+    }
+
+    .method-card.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .method-header {
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 1.15rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .method-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--teal-700);
+      background: var(--teal-50);
+      border: 1px solid var(--teal-100);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+
+    .method-header h2 {
+      font-size: 1.35rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .triggers-box {
+      background: var(--bg-subtle);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    .triggers-label {
+      font-weight: 700;
+      color: var(--slate-700);
+      margin-right: 0.4rem;
+    }
+
+    .trigger-tag {
+      display: inline-block;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      color: var(--indigo-700);
+      padding: 0.15rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin: 0.2rem 0.25rem 0.2rem 0;
+    }
+
+    /* ==========================================================================
+       ÉTAPES DE L'ARBRE INTERACTIF
+       ========================================================================== */
+    .tree-container {
+      position: relative;
+      padding-left: 0.25rem;
+    }
+
+    .tree-step {
+      position: relative;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 1rem;
+      transition: var(--transition);
+    }
+
+    .tree-step.is-hidden {
+      display: none;
+    }
+
+    .tree-step.is-current {
+      border-color: var(--indigo-600);
+      background: #ffffff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.08);
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 0.5rem;
+      border-radius: 999px;
+      background: var(--indigo-600);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .step-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--slate-800);
+      margin: 0;
+    }
+
+    .step-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .step-actions {
+      margin-top: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .btn-next {
+      background: var(--indigo-600);
+      color: #ffffff;
+      border: none;
+      padding: 0.55rem 1.05rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-next:hover {
+      background: var(--indigo-700);
+    }
+
+    .btn-reset {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border-strong);
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-reset:hover {
+      color: var(--slate-800);
+      border-color: var(--slate-700);
+    }
+
+    /* Bifurcations (Choix A / Choix B) */
+    .branch-question {
+      font-weight: 700;
+      color: var(--teal-700);
+      margin-bottom: 0.75rem;
+    }
+
+    .branch-buttons {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .btn-branch {
+      text-align: left;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--slate-800);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+    }
+
+    .btn-branch:hover {
+      border-color: var(--teal-600);
+      background: var(--teal-50);
+    }
+
+    .btn-branch.selected {
+      border-color: var(--teal-600);
+      background: var(--teal-50);
+      color: var(--teal-700);
+      box-shadow: 0 2px 8px rgba(13, 148, 136, 0.15);
+    }
+
+    .branch-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--teal-600);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .branch-result {
+      margin-top: 0.85rem;
+      padding: 1.1rem 1.2rem;
+      border-radius: var(--radius-md);
+      border-left: 4px solid var(--teal-600);
+      background: var(--teal-50);
+    }
+
+    .branch-result.is-hidden {
+      display: none;
+    }
+
+    .branch-result.result-stop {
+      border-left-color: var(--rose-600);
+      background: var(--rose-50);
+    }
+
+    .branch-result h4 {
+      margin-bottom: 0.45rem;
+      font-size: 1rem;
+      color: var(--teal-700);
+    }
+
+    .branch-result.result-stop h4 {
+      color: var(--rose-600);
+    }
+
+    /* En mode "Vue fiche complète", on masque les boutons pas-à-pas et on montre tout */
+    .view-all .tree-step.is-hidden,
+    .view-all .branch-result.is-hidden {
+      display: block !important;
+    }
+
+    .view-all .step-actions,
+    .view-all .tree-reset-bar {
+      display: none !important;
+    }
+
+    .view-all .branch-buttons {
+      display: none;
+    }
+
+    .tree-reset-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 0.5rem;
+    }
+
+    /* ==========================================================================
+       ENCADRÉS PIÈGES & ASTUCES
+       ========================================================================== */
+    .vigilance-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .callout {
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.25rem;
+      font-size: 0.93rem;
+    }
+
+    .callout-warning {
+      background: var(--amber-50);
+      border: 1px solid var(--amber-200);
+    }
+
+    .callout-info {
+      background: var(--indigo-50);
+      border: 1px solid var(--indigo-100);
+    }
+
+    .callout-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .callout-warning .callout-title {
+      color: #92400e;
+    }
+
+    .callout-info .callout-title {
+      color: var(--indigo-700);
+    }
+
+    .callout ul {
+      margin: 0.4rem 0 0;
+      padding-left: 1.2rem;
+    }
+
+    .callout li {
+      margin-bottom: 0.35rem;
+    }
+
+    /* ==========================================================================
+       ONGLET 2 : SÉANCES
+       ========================================================================== */
+    .session-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.6rem;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 1.25rem;
+    }
+
+    .session-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .session-badge {
+      background: var(--indigo-600);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    .exercise-box {
+      background: var(--bg-subtle);
+      border-left: 4px solid var(--indigo-600);
+      padding: 0.9rem 1.1rem;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin-bottom: 1.25rem;
+    }
+
+    .exercise-box strong {
+      display: block;
+      color: var(--slate-800);
+      margin-bottom: 0.2rem;
+    }
+
+    .shortcut-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .shortcut-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+    }
+
+    .btn-jump {
+      background: var(--teal-50);
+      color: var(--teal-700);
+      border: 1px solid var(--teal-100);
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-jump:hover {
+      background: var(--teal-600);
+      color: #ffffff;
+    }
+
+    .session-upcoming {
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    /* ==========================================================================
+       ONGLET 3 : MODE D'EMPLOI
+       ========================================================================== */
+    .guide-intro {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .guide-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .guide-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--indigo-600), var(--teal-600));
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .guide-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .guide-card p {
+      font-size: 0.93rem;
+      color: var(--slate-700);
+      margin: 0;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE MOBILE
+       ========================================================================== */
+    @media (max-width: 640px) {
+      .app-header {
+        padding: 1.35rem 1.2rem;
+      }
+      .header-title h1 {
+        font-size: 1.3rem;
+      }
+      .method-card, .session-card {
+        padding: 1.2rem;
+      }
+      .toolbar-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .mode-switch {
+        justify-content: center;
+      }
+      .math-block {
+        font-size: 1.08rem;
+      }
+    }
+
+    /* ==========================================================================
+       IMPRESSION / EXPORT PDF (@media print)
+       ========================================================================== */
+    @media print {
+      body {
+        background: #ffffff;
+        color: #000000;
+        font-size: 11pt;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .app-header {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 2px solid #1e293b;
+        box-shadow: none;
+        padding: 1rem;
+      }
+      .header-title h1, .header-subtitle {
+        color: #000000 !important;
+      }
+      .btn-print,
+      .tabs-nav,
+      .toolbar-row,
+      .step-actions,
+      .branch-buttons,
+      .tree-reset-bar,
+      .btn-jump,
+      .session-upcoming {
+        display: none !important;
+      }
+      /* Tout déplier proprement pour l'impression */
+      .tab-panel,
+      .method-card,
+      .tree-step,
+      .branch-result {
+        display: block !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .method-card, .session-card, .guide-card {
+        border: 1px solid #94a3b8;
+        margin-bottom: 1rem;
+      }
+      .tab-panel::before {
+        display: block;
+        font-size: 14pt;
+        font-weight: 700;
+        margin: 1rem 0 0.5rem;
+        border-bottom: 1px solid #000;
+        padding-bottom: 0.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- EN-TÊTE -->
+    <header class="app-header">
+      <div class="header-title">
+        <h1>Boîte à Réflexes — Physique-Chimie</h1>
+        <p class="header-subtitle">Carnet de suivi &amp; méthodes en arbre pour Jade (Terminale)</p>
+      </div>
+      <button type="button" class="btn-print" onclick="window.print()" aria-label="Imprimer ou enregistrer en PDF">
+        <span>&#128424;</span> Imprimer / PDF
+      </button>
+    </header>
+
+    <!-- NAVIGATION PAR ONGLETS -->
+    <nav class="tabs-nav" role="tablist" aria-label="Sections du carnet">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-methodes">
+        &#127795; Arbres &amp; Méthodes
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-seances">
+        &#128214; Séances
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-guide">
+        &#129517; Mode d'emploi
+      </button>
+    </nav>
+
+    <!-- ========================================================================
+         ONGLET 1 : ARBRES & MÉTHODES
+         ======================================================================== -->
+    <section id="tab-methodes" class="tab-panel active" role="tabpanel">
+      <div class="toolbar-row">
+        <div class="method-pills" role="group" aria-label="Choisir une méthode">
+          <button type="button" class="method-pill active" data-method="method-thermo">1. Premier principe (Thermo)</button>
+          <button type="button" class="method-pill" data-method="method-dim">2. Analyse dimensionnelle</button>
+          <button type="button" class="method-pill" data-method="method-deduire">3. Questions « En déduire »</button>
+        </div>
+
+        <div class="mode-switch" role="group" aria-label="Mode d'affichage">
+          <button type="button" class="mode-btn active" id="btn-mode-interactive">Mode pas-à-pas</button>
+          <button type="button" class="mode-btn" id="btn-mode-all">Tout afficher (fiche)</button>
+        </div>
+      </div>
+
+      <!-- MÉTHODE 1 : PREMIER PRINCIPE DE LA THERMODYNAMIQUE -->
+      <article id="method-thermo" class="method-card active">
+        <div class="method-header">
+          <span class="method-badge">Thermodynamique</span>
+          <h2>Premier principe de la thermodynamique</h2>
+          <div class="triggers-box">
+            <span class="triggers-label">Mots-clés déclencheurs :</span>
+            <span class="trigger-tag">« Premier principe de la thermodynamique »</span>
+            <span class="trigger-tag">« Énergie interne »</span>
+            <span class="trigger-tag">« Variation d'énergie interne »</span>
+            <span class="trigger-tag">« Appliquer le premier principe »</span>
+            <span class="trigger-tag">« Montrer que la variation d'énergie interne... »</span>
+          </div>
+        </div>
+
+        <div class="tree-container" data-tree="thermo">
+          <!-- Étape 0 -->
+          <div class="tree-step is-current" data-step="0">
+            <div class="step-header">
+              <span class="step-num">0</span>
+              <h3 class="step-title">Schéma de la situation</h3>
+            </div>
+            <div class="step-body">
+              <p>Avant de écrire la moindre formule, <strong>dessiner la situation</strong> au brouillon avec les différents éléments et <strong>entourer clairement le système étudié</strong>.</p>
+            </div>
+            <div class="step-actions">
+              <button type="button" class="btn-next" data-next="1">Schéma fait &rarr; Étape 1</button>
+            </div>
+          </div>
+
+          <!-- Étape 1 -->
+          <div class="tree-step is-hidden" data-step="1">
+            <div class="step-header">
+              <span class="step-num">1</span>
+              <h3 class="step-title">Définir le système</h3>
+            </div>
+            <div class="step-body">
+              <p>Écrire explicitement sur la copie : <em>« On étudie le système { ... } »</em>. Ne jamais sauter cette étape !</p>
+            </div>
+            <div class="step-actions">
+              <button type="button" class="btn-next" data-next="2">Système défini &rarr; Étape 2</button>
+            </div>
+          </div>
+
+          <!-- Étape 2 -->
+          <div class="tree-step is-hidden" data-step="2">
+            <div class="step-header">
+              <span class="step-num">2</span>
+              <h3 class="step-title">Identifier les échanges d'énergie</h3>
+            </div>
+            <div class="step-body">
+              <p>Repérer <strong>qu'est-ce qui échange de l'énergie</strong> avec ce système (l'air ambiant, une résistance chauffante, le sol, un autre solide, etc., ou rien du tout s'il est isolé).</p>
+            </div>
+            <div class="step-actions">
+              <button type="button" class="btn-next" data-next="3">Échanges repérés &rarr; Étape 3</button>
+            </div>
+          </div>
+
+          <!-- Étape 3 + Bifurcation -->
+          <div class="tree-step is-hidden" data-step="3">
+            <div class="step-header">
+              <span class="step-num">3</span>
+              <h3 class="step-title">Appliquer le premier principe</h3>
+            </div>
+            <div class="step-body">
+              <div class="math-block">&Delta;U = Q + W</div>
+              <p><strong>Convention de signe :</strong> <span class="math">Q</span> et <span class="math">W</span> sont <strong>positifs (+)</strong> si le système <em>reçoit</em> de l'énergie, et <strong>négatifs (&minus;)</strong> s'il en <em>cède</em>.</p>
+
+              <p class="branch-question">Maintenant, dans quel cas est-on ?</p>
+              <div class="branch-buttons">
+                <button type="button" class="btn-branch" data-branch-target="thermo-a">
+                  <span class="branch-letter">A</span>
+                  <span>Le système n'échange <strong>PAS</strong> d'énergie avec l'extérieur (isolé)</span>
+                </button>
+                <button type="button" class="btn-branch" data-branch-target="thermo-b">
+                  <span class="branch-letter">B</span>
+                  <span>Le système <strong>échange</strong> de l'énergie avec l'extérieur</span>
+                </button>
+              </div>
+
+              <!-- Résultat A -->
+              <div id="thermo-a" class="branch-result is-hidden">
+                <h4>Cas A : Système isolé</h4>
+                <p>Il n'y a aucun échange avec l'extérieur, donc <span class="math">Q = 0</span> et <span class="math">W = 0</span>.</p>
+                <div class="math-block">&Delta;U = 0</div>
+              </div>
+
+              <!-- Résultat B -->
+              <div id="thermo-b" class="branch-result is-hidden">
+                <h4>Cas B : Le système échange de l'énergie</h4>
+                <p><strong>Réflexe :</strong> chercher dans l'énoncé si le système est <strong>incompressible</strong> (un solide ou un liquide).</p>
+                <p>S'il est incompressible, son volume ne varie pas, donc le travail est nul : <span class="math">W = 0</span>.</p>
+                <p>La variation d'énergie interne est alors uniquement égale au transfert thermique :</p>
+                <div class="math-block">&Delta;U = Q = m &times; c &times; &Delta;T &nbsp;&nbsp;(ou&nbsp;&nbsp; C &times; &Delta;T)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tree-reset-bar">
+            <button type="button" class="btn-reset" data-reset="thermo">&#8635; Recommencer cet arbre</button>
+          </div>
+        </div>
+
+        <!-- Pièges & Vigilance toujours visibles -->
+        <div class="vigilance-grid">
+          <div class="callout callout-warning">
+            <div class="callout-title">&#9888;&#65039; Piège classique : ne pas confondre c et C</div>
+            <ul>
+              <li><strong>Capacité thermique massique (<span class="math">c</span>)</strong> : en <span class="math">J&middot;kg<sup>&minus;1</sup>&middot;K<sup>&minus;1</sup></span> (joules par kilogramme et par kelvin). Elle est propre à un <strong>matériau</strong> et s'adapte à n'importe quelle masse.</li>
+              <li><strong>Capacité thermique (<span class="math">C</span>)</strong> : en <span class="math">J&middot;K<sup>&minus;1</sup></span> (joules par kelvin). Elle est propre à un <strong>système entier précis</strong> (<span class="math">C = m &times; c</span>).</li>
+            </ul>
+          </div>
+
+          <div class="callout callout-info">
+            <div class="callout-title">&#127777;&#65039; Astuce variation de température (&Delta;T)</div>
+            <p><span class="math">&Delta;T = T<sub>finale</sub> &minus; T<sub>initiale</sub></span></p>
+            <p>Une <strong>variation</strong> de température a exactement la même valeur en <strong>&deg;C</strong> et en <strong>K</strong> : pas besoin de convertir en kelvins pour calculer <span class="math">&Delta;T</span> !</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- MÉTHODE 2 : ANALYSE DIMENSIONNELLE -->
+      <article id="method-dim" class="method-card">
+        <div class="method-header">
+          <span class="method-badge">Méthodologie &amp; Unités</span>
+          <h2>Analyse dimensionnelle</h2>
+          <div class="triggers-box">
+            <span class="triggers-label">Mots-clés déclencheurs :</span>
+            <span class="trigger-tag">« Montrer que telle grandeur s'exprime en... »</span>
+            <span class="trigger-tag">« Vérifier l'unité de... »</span>
+            <span class="trigger-tag">« Analyse dimensionnelle »</span>
+          </div>
+        </div>
+
+        <div class="tree-container" data-tree="dim">
+          <div class="tree-step is-current" data-step="0">
+            <div class="step-header">
+              <span class="step-num">1</span>
+              <h3 class="step-title">Trouver une formule associée</h3>
+            </div>
+            <div class="step-body">
+              <p>Repérer dans le cours ou dans l'énoncé une <strong>formule contenant la grandeur</strong> étudiée, et l'isoler si besoin.</p>
+            </div>
+            <div class="step-actions">
+              <button type="button" class="btn-next" data-next="1">Formule trouvée &rarr; Étape 2</button>
+            </div>
+          </div>
+
+          <div class="tree-step is-hidden" data-step="1">
+            <div class="step-header">
+              <span class="step-num">2</span>
+              <h3 class="step-title">Remplacer chaque terme par son unité</h3>
+            </div>
+            <div class="step-body">
+              <p>Remplacer chaque grandeur de la formule par son unité SI (ou l'unité donnée dans l'énoncé).</p>
+              <p><strong>Rappel :</strong> les constantes sans dimension (comme <span class="math">1/2</span>, <span class="math">&pi;</span>, <span class="math">2</span>, etc.) <strong>disparaissent</strong> du calcul d'unité.</p>
+            </div>
+            <div class="step-actions">
+              <button type="button" class="btn-next" data-next="2">Unités remplacées &rarr; Étape 3</button>
+            </div>
+          </div>
+
+          <div class="tree-step is-hidden" data-step="2">
+            <div class="step-header">
+              <span class="step-num">3</span>
+              <h3 class="step-title">Appliquer les règles sur les exposants</h3>
+            </div>
+            <div class="step-body">
+              <p>Utiliser les règles mathématiques des puissances pour regrouper les mêmes unités entre elles (additionner les exposants, transformer les divisions et les racines).</p>
+            </div>
+            <div class="step-actions">
+              <button type="button" class="btn-next" data-next="3">Règles appliquées &rarr; Étape 4</button>
+            </div>
+          </div>
+
+          <div class="tree-step is-hidden" data-step="3">
+            <div class="step-header">
+              <span class="step-num">4</span>
+              <h3 class="step-title">Simplifier jusqu'à l'unité demandée</h3>
+            </div>
+            <div class="step-body">
+              <p>Simplifier les exposants jusqu'à retomber exactement sur l'unité annoncée dans la question, puis rédiger une courte phrase de conclusion.</p>
+            </div>
+          </div>
+
+          <div class="tree-reset-bar">
+            <button type="button" class="btn-reset" data-reset="dim">&#8635; Recommencer cet arbre</button>
+          </div>
+        </div>
+
+        <div class="vigilance-grid">
+          <div class="callout callout-info">
+            <div class="callout-title">&#129518; Astuces maths indispensables</div>
+            <ul>
+              <li><strong>Racine carrée (très souvent utilisé !) :</strong> <span class="math">&radic;x = x<sup>1/2</sup></span></li>
+              <li><strong>Division &amp; exposants négatifs :</strong> <span class="math">1 / a<sup>n</sup> = a<sup>&minus;n</sup></span></li>
+              <li><strong>Produit de puissances :</strong> <span class="math">a<sup>m</sup> &times; a<sup>n</sup> = a<sup>m+n</sup></span></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- MÉTHODE 3 : QUESTIONS « EN DÉDUIRE... » -->
+      <article id="method-deduire" class="method-card">
+        <div class="method-header">
+          <span class="method-badge">Stratégie Bac</span>
+          <h2>Questions « En déduire... »</h2>
+          <div class="triggers-box">
+            <span class="triggers-label">Mots-clés déclencheurs :</span>
+            <span class="trigger-tag">Question commençant par « En déduire... »</span>
+          </div>
+        </div>
+
+        <div class="tree-container" data-tree="deduire">
+          <div class="tree-step is-current" data-step="0">
+            <div class="step-header">
+              <span class="step-num">1</span>
+              <h3 class="step-title">Réécrire les résultats des questions précédentes</h3>
+            </div>
+            <div class="step-body">
+              <p>Commencer systématiquement par <strong>recopier les résultats obtenus juste avant</strong> (au brouillon ou directement sur la copie).</p>
+              <p><strong>Astuce :</strong> cela permet de repérer visuellement quelle grandeur apparaît dans deux formules (souvent, il suffit d'injecter l'une dans l'autre) et montre au correcteur que la logique de l'énoncé est comprise.</p>
+            </div>
+            <div class="step-actions">
+              <button type="button" class="btn-next" data-next="1">Résultats réécrits &rarr; Étape 2</button>
+            </div>
+          </div>
+
+          <div class="tree-step is-hidden" data-step="1">
+            <div class="step-header">
+              <span class="step-num">2</span>
+              <h3 class="step-title">Réfléchir avec un garde-fou chrono (5 min max)</h3>
+            </div>
+            <div class="step-body">
+              <p>Il n'y a pas de recette magique ici : il faut prendre un instant pour chercher le lien entre les résultats précédents et la question posée.</p>
+
+              <p class="branch-question">Où en es-tu au bout de quelques minutes ?</p>
+              <div class="branch-buttons">
+                <button type="button" class="btn-branch" data-branch-target="deduire-a">
+                  <span class="branch-letter">A</span>
+                  <span>J'ai trouvé le lien (<strong>&lt; 5 min</strong>)</span>
+                </button>
+                <button type="button" class="btn-branch" data-branch-target="deduire-b">
+                  <span class="branch-letter">B</span>
+                  <span>Je bloque au bout de <strong>5 min max</strong> (voire moins)</span>
+                </button>
+              </div>
+
+              <div id="deduire-a" class="branch-result is-hidden">
+                <h4>Cas A : Lien trouvé !</h4>
+                <p>Combiner les résultats précédents, effectuer le calcul ou la démonstration, puis rédiger clairement la conclusion.</p>
+              </div>
+
+              <div id="deduire-b" class="branch-result result-stop is-hidden">
+                <h4>Cas B : Stop ! Règle des 5 minutes max</h4>
+                <p><strong>Ne pas perdre de temps :</strong> laisser les résultats des questions précédentes écrits sur la copie et <strong>passer immédiatement à la suite</strong>. Tu pourras toujours y revenir à la fin de l'épreuve si tu as du temps devant toi.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="tree-reset-bar">
+            <button type="button" class="btn-reset" data-reset="deduire">&#8635; Recommencer cet arbre</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ========================================================================
+         ONGLET 2 : SÉANCES (JOURNAL DE SUIVI)
+         ======================================================================== -->
+    <section id="tab-seances" class="tab-panel" role="tabpanel">
+      <!-- SÉANCE 1 -->
+      <article class="session-card">
+        <div class="session-header">
+          <div>
+            <span class="session-badge">Séance 1</span>
+            <h2 style="margin: 0.4rem 0 0;">Thermodynamique &amp; Méthodologie Bac</h2>
+          </div>
+        </div>
+
+        <div class="exercise-box">
+          <strong>Exercice travaillé :</strong>
+          « J'ai froid aux pieds sur le carrelage, je préfère le parquet » — <em>Bac 2026, Amérique du Nord, Jour 2</em>
+        </div>
+
+        <h3 style="font-size: 1rem; margin-bottom: 0.75rem;">Compétences et méthodes abordées :</h3>
+        <div class="shortcut-list">
+          <div class="shortcut-item">
+            <span><strong>1. Premier principe de la thermodynamique</strong> (<span class="math">&Delta;U = Q + W</span>, cas isolé vs incompressible, <span class="math">c</span> vs <span class="math">C</span>)</span>
+            <button type="button" class="btn-jump" data-jump="method-thermo">Ouvrir l'arbre &rarr;</button>
+          </div>
+          <div class="shortcut-item">
+            <span><strong>2. Analyse dimensionnelle</strong> (règles sur les exposants et <span class="math">&radic;x = x<sup>1/2</sup></span>)</span>
+            <button type="button" class="btn-jump" data-jump="method-dim">Ouvrir l'arbre &rarr;</button>
+          </div>
+          <div class="shortcut-item">
+            <span><strong>3. Gestion des questions « En déduire »</strong> (réécriture des résultats + règle des 5 min max)</span>
+            <button type="button" class="btn-jump" data-jump="method-deduire">Ouvrir l'arbre &rarr;</button>
+          </div>
+        </div>
+      </article>
+
+      <!--
+      ==========================================================================
+      MODÈLE POUR AJOUTER LA SÉANCE 2 (Copier-coller ce bloc au-dessus de "session-upcoming")
+      ==========================================================================
+      <article class="session-card">
+        <div class="session-header">
+          <div>
+            <span class="session-badge">Séance 2</span>
+            <h2 style="margin: 0.4rem 0 0;">Titre du chapitre / thème</h2>
+          </div>
+        </div>
+        <div class="exercise-box">
+          <strong>Exercice travaillé :</strong>
+          Nom de l'exercice — <em>Annale Bac...</em>
+        </div>
+        <h3 style="font-size: 1rem; margin-bottom: 0.75rem;">Compétences et méthodes abordées :</h3>
+        <div class="shortcut-list">
+          <div class="shortcut-item">
+            <span><strong>1. Nom de la méthode</strong></span>
+            <button type="button" class="btn-jump" data-jump="method-thermo">Ouvrir l'arbre &rarr;</button>
+          </div>
+        </div>
+      </article>
+      -->
+
+      <div class="session-upcoming">
+        <strong>Prochaine séance à venir...</strong>
+        <p style="margin: 0.3rem 0 0; font-size: 0.9rem;">Ce journal s'enrichira au fil des cours avec les nouveaux exercices et les nouveaux arbres de méthode.</p>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         ONGLET 3 : MODE D'EMPLOI DES PROCHAINS COURS
+         ======================================================================== -->
+    <section id="tab-guide" class="tab-panel" role="tabpanel">
+      <div class="guide-intro">
+        <h2 style="margin-bottom: 0.4rem;">Comment bien préparer nos prochains cours ?</h2>
+        <p style="margin: 0; color: var(--slate-700);">
+          Tu assimiles déjà très bien le cours : notre objectif en séance est de gagner un maximum de temps pour lever les blocages face aux formulations d'exercices type Bac et construire ensemble des automatismes solides.
+        </p>
+      </div>
+
+      <div class="guide-grid">
+        <div class="guide-card">
+          <div class="guide-num">1</div>
+          <h3>Arriver avec un chapitre compris côté cours</h3>
+          <p>Comme tu maîtrises bien la partie cours, on ne perd pas de temps à le refaire : on attaque directement les questions qui posent problème sur les exercices type Bac.</p>
+        </div>
+
+        <div class="guide-card">
+          <div class="guide-num">2</div>
+          <h3>S'entraîner en autonomie sur des annales</h3>
+          <p>Choisis un chapitre et teste tes connaissances sur de vrais sujets de Bac pour te confronter aux formulations parfois piégeuses des énoncés.</p>
+        </div>
+
+        <div class="guide-card">
+          <div class="guide-num">3</div>
+          <h3>Tenter de construire sa méthode en arbre</h3>
+          <p>Essaie toi-même de formaliser un raisonnement algorithmique : <em>« Si j'ai ce type de question &rarr; Étape 1 &rarr; Cas A / Cas B &rarr; Formule »</em>.</p>
+        </div>
+
+        <div class="guide-card">
+          <div class="guide-num">4</div>
+          <h3>Ne pas s'acharner en cas de blocage</h3>
+          <p>Dès qu'une question résiste et qu'aucun automatisme ne se dégage, arrête de t'acharner et <strong>envoie-moi la question</strong> (idéalement 24 à 48 h avant la séance) pour qu'on construise l'arbre ensemble et qu'on l'ajoute ici !</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. NAVIGATION PAR ONGLETS
+         ---------------------------------------------------------------------- */
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+
+      function activateTab(tabId) {
+        tabButtons.forEach((btn) => {
+          const isMatch = btn.dataset.tab === tabId;
+          btn.classList.toggle('active', isMatch);
+          btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        });
+        tabPanels.forEach((panel) => {
+          panel.classList.toggle('active', panel.id === tabId);
+        });
+      }
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => activateTab(btn.dataset.tab));
+      });
+
+      /* ----------------------------------------------------------------------
+         2. SÉLECTEUR DE MÉTHODE (ONGLET 1)
+         ---------------------------------------------------------------------- */
+      const methodPills = document.querySelectorAll('.method-pill');
+      const methodCards = document.querySelectorAll('.method-card');
+
+      function activateMethod(methodId) {
+        methodPills.forEach((pill) => {
+          pill.classList.toggle('active', pill.dataset.method === methodId);
+        });
+        methodCards.forEach((card) => {
+          card.classList.toggle('active', card.id === methodId);
+        });
+      }
+
+      methodPills.forEach((pill) => {
+        pill.addEventListener('click', () => activateMethod(pill.dataset.method));
+      });
+
+      /* Raccourcis depuis l'onglet Séances vers l'arbre correspondant */
+      document.querySelectorAll('.btn-jump').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetMethod = btn.dataset.jump;
+          activateTab('tab-methodes');
+          activateMethod(targetMethod);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         3. BASCULE MODE INTERACTIF / VUE FICHE COMPLÈTE
+         ---------------------------------------------------------------------- */
+      const btnModeInteractive = document.getElementById('btn-mode-interactive');
+      const btnModeAll = document.getElementById('btn-mode-all');
+      const tabMethodes = document.getElementById('tab-methodes');
+
+      btnModeInteractive.addEventListener('click', () => {
+        tabMethodes.classList.remove('view-all');
+        btnModeInteractive.classList.add('active');
+        btnModeAll.classList.remove('active');
+      });
+
+      btnModeAll.addEventListener('click', () => {
+        tabMethodes.classList.add('view-all');
+        btnModeAll.classList.add('active');
+        btnModeInteractive.classList.remove('active');
+      });
+
+      /* ----------------------------------------------------------------------
+         4. ARBRES INTERACTIFS PAS-À-PAS & BIFURCATIONS
+         ---------------------------------------------------------------------- */
+      document.querySelectorAll('.tree-container').forEach((tree) => {
+        const steps = tree.querySelectorAll('.tree-step');
+        const nextButtons = tree.querySelectorAll('.btn-next');
+        const branchButtons = tree.querySelectorAll('.btn-branch');
+        const branchResults = tree.querySelectorAll('.branch-result');
+        const resetBtn = tree.querySelector('.btn-reset');
+
+        // Passer à l'étape suivante
+        nextButtons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const nextStepNum = btn.dataset.next;
+            const currentStep = btn.closest('.tree-step');
+            const targetStep = tree.querySelector(`.tree-step[data-step="${nextStepNum}"]`);
+
+            if (currentStep) {
+              currentStep.classList.remove('is-current');
+              const actions = currentStep.querySelector('.step-actions');
+              if (actions) actions.style.display = 'none';
+            }
+
+            if (targetStep) {
+              targetStep.classList.remove('is-hidden');
+              targetStep.classList.add('is-current');
+              targetStep.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+          });
+        });
+
+        // Gérer les bifurcations (Choix A / Choix B)
+        branchButtons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const targetId = btn.dataset.branchTarget;
+
+            branchButtons.forEach((b) => b.classList.remove('selected'));
+            btn.classList.add('selected');
+
+            branchResults.forEach((res) => {
+              res.classList.toggle('is-hidden', res.id !== targetId);
+            });
+          });
+        });
+
+        // Réinitialiser un arbre
+        if (resetBtn) {
+          resetBtn.addEventListener('click', () => {
+            steps.forEach((step, idx) => {
+              step.classList.toggle('is-hidden', idx !== 0);
+              step.classList.toggle('is-current', idx === 0);
+              const actions = step.querySelector('.step-actions');
+              if (actions) actions.style.display = '';
+            });
+            branchButtons.forEach((b) => b.classList.remove('selected'));
+            branchResults.forEach((res) => res.classList.add('is-hidden'));
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
